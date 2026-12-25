@@ -9,9 +9,9 @@ import { BleError, type Link, type Source } from './fonte';
 class LazyNative implements Source {
   readonly kind = 'nativo';
   private real: Source | null = null;
-  async start(on: (ad: Advertisement) => void): Promise<void> {
+  async start(on: (ad: Advertisement) => void, vivo?: () => boolean): Promise<void> {
     this.real ??= new (await import('./nativo')).NativeSource();
-    await this.real.start(on);
+    await this.real.start(on, vivo);
   }
   async stop(): Promise<void> {
     await this.real?.stop();

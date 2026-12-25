@@ -184,7 +184,7 @@ export function Evolucao({ d, medida, onMedida }: { d: Derived; medida: Medida; 
             ) : (
               <p>Com 4 pesagens espalhadas por 7 dias, o Prumo já calcula o seu ritmo.</p>
             )}
-            {o.projection.weeks && <p>Seguindo o plano, a meta de {num(o.targets.goalKg)} kg fica a cerca de {duration(o.projection.weeks)}.</p>}
+            {o.projection.weeks && <p>{nb(`Seguindo o plano, a meta de ${num(o.targets.goalKg)} kg fica a cerca de ${duration(o.projection.weeks)}.`)}</p>}
             {o.change && <p>{nb(o.change.text)}</p>}
             {o.diet && (faltam === 0
               ? <Botao onClick={a.revisao}>Fazer a revisão da semana</Botao>

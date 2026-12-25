@@ -19,16 +19,20 @@ function toAdvertisement(r: ScanResult): Advertisement {
 export class NativeSource implements Source {
   readonly kind = 'nativo';
 
-  async start(onAdvertisement: (ad: Advertisement) => void): Promise<void> {
+  async start(onAdvertisement: (ad: Advertisement) => void, vivo = () => true): Promise<void> {
     try {
       await BleClient.initialize();
     } catch (e) {
       const text = String((e as Error).message ?? e);
       throw new BleError(/denied|unauthor/i.test(text) ? 'sem_permissao' : /unsupported/i.test(text) ? 'sem_suporte' : 'falhou', text);
     }
+    if (!vivo()) return;
     if (!(await BleClient.isEnabled())) throw new BleError('desligado');
+    if (!vivo()) return;
     // Uma varredura esquecida faz a próxima falhar com "Already scanning".
     await BleClient.stopLEScan().catch(() => undefined);
+    // Daqui em diante o plugin enfileira as chamadas: um stop() posterior sempre alcança esta varredura.
+    if (!vivo()) return;
     try {
       await BleClient.requestLEScan({ allowDuplicates: true }, (r) => onAdvertisement(toAdvertisement(r)));
     } catch (e) {

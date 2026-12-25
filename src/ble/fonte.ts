@@ -27,8 +27,12 @@ export interface Link {
 
 export interface Source {
   kind: 'nativo' | 'navegador' | 'simulado';
-  /** Começa a ouvir anúncios. Lança BleError. */
-  start(onAdvertisement: (ad: Advertisement) => void): Promise<void>;
+  /**
+   * Começa a ouvir anúncios. Lança BleError.
+   * Ligar o Bluetooth pode demorar (pedido de permissão). Se `vivo()` virar falso nesse meio-tempo, a
+   * tela já fechou e outra pode estar ouvindo: a fonte desiste sem mexer na varredura da outra.
+   */
+  start(onAdvertisement: (ad: Advertisement) => void, vivo?: () => boolean): Promise<void>;
   stop(): Promise<void>;
   connect?(deviceId: string, onClose: () => void): Promise<Link>;
   /** Abre a lista de aparelhos do navegador, para quando ouvir tudo não é possível. */

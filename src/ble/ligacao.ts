@@ -70,8 +70,9 @@ export class ScaleLink {
     this.alive = true;
     this.set({ status: 'ligando', problem: undefined, detail: undefined });
     try {
-      await this.source.start(this.hear);
-      if (!this.alive) return void this.source.stop();
+      await this.source.start(this.hear, () => this.alive);
+      // Fechada durante a espera: stop() já parou a varredura, e parar de novo derrubaria a da próxima tela.
+      if (!this.alive) return;
       this.run();
     } catch (e) {
       this.fail(e);

@@ -83,7 +83,7 @@ export class WebSource implements Source {
     this.undo.push(() => target.removeEventListener('advertisementreceived', handler));
   }
 
-  async start(onAdvertisement: (ad: Advertisement) => void): Promise<void> {
+  async start(onAdvertisement: (ad: Advertisement) => void, vivo = () => true): Promise<void> {
     const bt = radio();
     if (!bt) throw new BleError('sem_suporte');
     await this.stop();
@@ -92,13 +92,19 @@ export class WebSource implements Source {
     try {
       if (bt.watchAdvertisements) {
         await bt.watchAdvertisements();
+        if (!vivo()) {
+          // Só desliga se nenhuma outra tela começou a ouvir enquanto isso.
+          if (!this.undo.length) void Promise.resolve(bt.unwatchAdvertisements?.()).catch(() => undefined);
+          return;
+        }
         this.undo.push(() => void Promise.resolve(bt.unwatchAdvertisements?.()).catch(() => undefined));
       } else {
         const scan = await bt.requestLEScan!({ acceptAllAdvertisements: true, keepRepeatedDevices: true });
+        if (!vivo()) return scan.stop();
         this.undo.push(() => scan.stop());
       }
     } catch (e) {
-      await this.stop();
+      if (vivo()) await this.stop();
       throw translate(e);
     }
   }
