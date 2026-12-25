@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mac:
+        description: Qual Mac usar. Se um demorar na fila, tente o outro.
+        type: choice
+        options: [macos-26-intel, macos-26]
 
 permissions:
   contents: write
@@ -16,7 +21,8 @@ concurrency:
 
 jobs:
   ipa:
-    runs-on: macos-latest
+    # Os Macs Intel têm fila própria: em 25/12/2026 os outros estavam sem máquina livre.
+    runs-on: ${{ inputs.mac || 'macos-26-intel' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
