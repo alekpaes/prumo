@@ -103,7 +103,8 @@ dl.ficha dd { text-align: end; font-weight: 600; font-variant-numeric: tabular-n
 
 /* ---- Pesagem ---- */
 dialog.pesagem { background: var(--fita); color: var(--fita-tinta); --fundo: #ffc814; --tinta: #16150f; --suave: #4a4320; --linha: rgb(22 21 15 / .2); --alerta: #a81a12; }
-dialog.pesagem[open] { display: flex; flex-direction: column; }
+/* Sem animação: a tela inteira muda várias vezes por segundo durante a pesagem. */
+dialog.pesagem[open] { display: flex; flex-direction: column; animation: none; }
 .pesagem-topo { display: flex; justify-content: space-between; align-items: center; padding-top: calc(8px + env(safe-area-inset-top)); }
 .pesagem-topo .nome { font: 800 1.75rem/1 var(--titulo); }
 .pesagem-meio { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow-y: auto; padding-block: 12px; }

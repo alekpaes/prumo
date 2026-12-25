@@ -162,6 +162,8 @@
       await foto('medindo');
       await texto(/^O número bate/, 30_000);
       await foto('bate');
+      await espera(4000);
+      await foto('bate-depois');
       await toca('Sim, é a minha');
       await foto('lido');
       await toca('Continuar');
@@ -183,6 +185,8 @@
       await vai('hoje');
       await rola('hoje', 3);
       await toca('Pesar agora');
+      await texto(/^Medindo gordura/, 20_000);
+      await foto('medindo');
       await acha('button', 'Ver o relatório', 40_000);
       await rola('pesou', 2);
       await toca('Fechar', 'button.botao');
