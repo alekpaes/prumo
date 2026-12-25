@@ -15,15 +15,17 @@
   addEventListener('unhandledrejection', (e) => diz(`erro promessa ${e.reason?.stack ?? e.reason?.message ?? e.reason}`));
 
   // ---- Balança de mentira: responde no lugar do Bluetooth quando `ligada` ----------------------
-  const balanca = { ligada: false, kg: 74.65, z: 5320, ouvintes: new Map(), relogio: 0 };
+  const balanca = { ligada: false, espera: false, subiu: 0, kg: 74.65, z: 5320, ouvintes: new Map(), relogio: 0 };
   const cap = window.Capacitor;
   const paraNativo = cap.toNative;
   let n = 0;
   function transmite() {
-    const t0 = Date.now();
+    // O tempo conta a partir da subida, e o roteiro pode segurar a subida até a foto sair.
+    balanca.subiu = balanca.espera ? 0 : Date.now();
     clearInterval(balanca.relogio);
     balanca.relogio = setInterval(() => {
-      const s = (Date.now() - t0) / 1000;
+      if (!balanca.subiu) return;
+      const s = (Date.now() - balanca.subiu) / 1000;
       const kg = s < 2 ? 0 : s < 5 ? 40 + (s - 2) * 10 : balanca.kg;
       const w = Math.round(kg * 100), z = s > 12 ? balanca.z : 0;
       const bytes = [w >> 8, w & 255, z >> 8, z & 255, 0, 0, s > 7 ? 0x25 : 0x24, 0x0c, 0x11, 0x22, 0x33, 0x44, 0x55];
@@ -151,8 +153,11 @@
       await foto('bluetooth-do-simulador');
       await toca('Fechar');
       balanca.ligada = true;
+      balanca.espera = true;
       await toca('Ler da balança');
       await foto('suba');
+      balanca.espera = false;
+      balanca.subiu = Date.now();
       await texto(/^Medindo gordura/, 20_000);
       await foto('medindo');
       await texto(/^O número bate/, 30_000);

@@ -33,15 +33,11 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -quiet build
       - name: Percorrer as telas
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 tests/simulador/rodar.py build/Build/Products/Debug-iphonesimulator/App.app fotos
       - name: Guardar as fotos
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          test -d fotos || exit 0
-          cd fotos
-          git init -q -b simulador-fotos
-          git add -A
-          git -c user.name=prumo -c user.email=prumo@users.noreply.github.com commit -qm "Fotos do commit ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" simulador-fotos
+        run: test ! -d fotos || bash tests/simulador/guardar.sh fotos

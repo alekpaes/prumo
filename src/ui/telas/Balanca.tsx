@@ -70,7 +70,7 @@ export function Diagnostico({ onClose }: { onClose: () => void }) {
       ) : (
         <p>Suba na balança agora. Ela costuma aparecer no alto da lista, com sinal mais forte, assim que o visor acende.</p>
       )}
-      <p className="ajuda margem">{aparelhos.length ? `${aparelhos.length} aparelhos por perto. Sinal perto de zero é o mais forte.` : 'Nenhum aparelho ouvido ainda.'}</p>
+      <p className="ajuda margem">{aparelhos.length ? `${aparelhos.length} ${aparelhos.length === 1 ? 'aparelho' : 'aparelhos'} por perto. Sinal perto de zero é o mais forte.` : 'Nenhum aparelho ouvido ainda.'}</p>
       {aparelhos.map((a) => (
         <Abre key={a.deviceId} titulo={<>{a.name ?? 'Sem nome'} <small className="suave">sinal {a.rssi ?? '?'}</small> {a.protocol && <Selo tom="bom">{PROTOCOLO[a.protocol]}</Selo>}</>}>
           <pre className="previa">{a.packets.map((p) => `${p.source}  ${p.hex}`).join('\n')}</pre>
