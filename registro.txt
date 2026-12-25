@@ -1,0 +1,193 @@
+   318s ## iPhone 16 Plus ligado
+   395s ## exemplo
+          2026-12-25 09:19:49.281 App[10235:38480] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A11408FD-69D7-45B3-BB1F-95D2D0254F12/data/Containers/Data/Application/BCA9F7BC-5B2F-4BE5-AB17-5E52191B7F6E/Library/Cookies/app.prumo.balanca.binarycookies
+          ⚡️  Loading app at capacitor://localhost...
+          ⚡️  WebView loaded
+          ⚡️  To Native ->  Preferences get 120614620
+          ⚡️  TO JS {"value":null}
+   489s tela 430x932, ambiente app, Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+   489s margens do aparelho: 59px em cima, 34px embaixo
+   489s contexto seguro: true, área de transferência: true, compartilhar: true
+   489s foto boas-vindas
+   510s foto hoje-1
+   524s foto hoje-2
+   533s foto hoje-3
+   537s foto corpo-1
+   539s foto corpo-2
+   542s foto corpo-3
+   544s foto corpo-4
+   546s foto corpo-5
+   548s foto corpo-6
+   553s foto dieta-1
+   557s foto dieta-2
+   559s foto dieta-3
+   560s foto dieta-4
+   563s foto treino-1
+   579s foto treino-2
+   592s foto treino-3
+   597s foto evolucao-1
+   600s foto evolucao-2
+   603s foto evolucao-3
+   606s fim
+   629s ## cadastro
+          2026-12-25 09:22:53.409 App[14096:50595] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A11408FD-69D7-45B3-BB1F-95D2D0254F12/data/Containers/Data/Application/3C513546-C6BF-4FA4-9CF3-16F1624DEB1E/Library/Cookies/app.prumo.balanca.binarycookies
+          ⚡️  Loading app at capacitor://localhost...
+          ⚡️  To Native ->  Preferences get 109549080
+          ⚡️  TO JS {"value":null}
+          ⚡️  WebView loaded
+   647s tela 430x932, ambiente app, Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+   647s margens do aparelho: 59px em cima, 34px embaixo
+   647s contexto seguro: true, área de transferência: true, compartilhar: true
+   648s foto voce
+          2026-12-25 09:23:13.459 App[14096:50617] Lexicon creation for pt_BR failed: Error Domain=com.apple.Lexicon.ErrorDomain Code=0 "Could not determine the location of the base unigrams file, or one was not provided." UserInfo={NSLocalizedDescription=Could not determine the location of the base unigrams file, or one was not provided.}
+   654s foto teclado
+   662s foto voce-preenchido
+   676s foto saude-1
+   691s foto balanca
+          ⚡️  To Native ->  BluetoothLe initialize 109549081
+          ⚡️  BluetoothLe - Reject initialize BLE unsupported
+          ERROR MESSAGE:  {"message":"BLE unsupported","errorMessage":"BLE unsupported"}
+          ⚡️  [error] - {"message":"BLE unsupported","errorMessage":"BLE unsupported"}
+   701s bluetooth do simulador: Pesagem
+   701s foto bluetooth-do-simulador
+          ⚡️  To Native ->  BluetoothLe stopLEScan 109549082
+          ⚡️  BluetoothLe - Stop scanning.
+          ⚡️  TO JS undefined
+   719s foto suba
+          ⚡️  To Native ->  Haptics impact 109549083
+          ⚡️  TO JS undefined
+   732s foto medindo
+   772s foto bate
+   838s foto bate-depois
+          ⚡️  To Native ->  Haptics notification 109549084
+          ⚡️  TO JS undefined
+   857s foto lido
+   864s foto objetivo-1
+   869s foto objetivo-2
+   873s foto rotina-1
+   875s foto rotina-2
+   880s foto comida-1
+   885s foto comida-2
+          ⚡️  To Native ->  Preferences set 109549085
+          ⚡️  TO JS undefined
+   888s foto corpo-1
+   890s foto corpo-2
+   894s foto corpo-3
+   895s fim
+          app.prumo.balanca: 14096
+   903s ## volta
+          2026-12-25 09:27:27.679 App[20371:68499] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A11408FD-69D7-45B3-BB1F-95D2D0254F12/data/Containers/Data/Application/952083E0-792B-4002-A262-129551C52143/Library/Cookies/app.prumo.balanca.binarycookies
+          ⚡️  Loading app at capacitor://localhost...
+          ⚡️  To Native ->  Preferences get 30590702
+          ⚡️  TO JS {"value":"{\"version\":1,\"profile\":{\"name\":\"Dani\",\"birth\":\"1988-05-10\",\"conditions\":[],\"pace\":\"moderado\",\"routine\":\"sentado\",\"trainingDays\":3,\"place\":\"casa\",\"level\":\"iniciante\",\"limitations\":[],\"diet\":\"onivoro\",\"avoid\"
+          ⚡️  WebView loaded
+   911s tela 430x932, ambiente app, Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+   911s margens do aparelho: 59px em cima, 34px embaixo
+   911s dados voltaram: sim
+   911s contexto seguro: true, área de transferência: true, compartilhar: true
+   912s foto hoje-1
+   915s foto hoje-2
+          ⚡️  To Native ->  Haptics impact 30590703
+          ⚡️  TO JS undefined
+   924s foto medindo
+          ⚡️  To Native ->  Haptics notification 30590704
+          ⚡️  TO JS undefined
+          ⚡️  To Native ->  Preferences set 30590705
+          ⚡️  TO JS undefined
+   930s foto pesou-1
+   934s foto conversa-1
+   939s foto dieta-aberta
+   942s foto compras-1
+   946s foto compras-2
+   952s foto fita
+   957s foto digitar
+   961s foto digitar-teclado
+   968s foto ajustes-1
+   972s foto ajustes-2
+   977s foto ajustes-3
+   985s foto ajustes-voce
+   990s foto importar
+  1000s foto diagnostico
+  1006s foto ensinar
+  1011s fim
+          app.prumo.balanca: 20371
+  1038s ## pdf
+          2026-12-25 09:29:44.198 App[23954:78962] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A11408FD-69D7-45B3-BB1F-95D2D0254F12/data/Containers/Data/Application/4312ADF9-812E-441F-950A-2D8911400655/Library/Cookies/app.prumo.balanca.binarycookies
+          ⚡️  Loading app at capacitor://localhost...
+          ⚡️  To Native ->  Preferences get 51606994
+          ⚡️  TO JS {"value":"{\"version\":1,\"profile\":{\"name\":\"Dani\",\"sex\":\"F\",\"birth\":\"1988-05-10\",\"heightCm\":165,\"goal\":\"perder\",\"pace\":\"moderado\",\"routine\":\"sentado\",\"trainingDays\":3,\"place\":\"casa\",\"level\":\"iniciante\",\"limitations\":
+          ⚡️  WebView loaded
+  1047s tela 430x932, ambiente app, Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+  1047s margens do aparelho: 59px em cima, 34px embaixo
+  1047s contexto seguro: true, área de transferência: true, compartilhar: true
+          ⚡️  To Native ->  Filesystem writeFile 51606995
+          ⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/A11408FD-69D7-45B3-BB1F-95D2D0254F12\/data\/Containers\/Data\/Application\/4312ADF9-812E-441F-950A-2D8911400655\/Library\/Caches\/prumo-2026-12-25.pdf"}
+          ⚡️  To Native ->  Share share 51606996
+  1061s foto compartilhar-pdf
+  1084s fim
+          app.prumo.balanca: 23954
+  1109s ## escuro
+          2026-12-25 09:30:53.625 App[25504:83971] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A11408FD-69D7-45B3-BB1F-95D2D0254F12/data/Containers/Data/Application/92B762BD-5B92-4D71-B7E1-0BBB9EF9360C/Library/Cookies/app.prumo.balanca.binarycookies
+          ⚡️  Loading app at capacitor://localhost...
+          ⚡️  To Native ->  Preferences get 52621219
+          ⚡️  TO JS {"value":"{\"version\":1,\"profile\":{\"name\":\"Dani\",\"sex\":\"F\",\"birth\":\"1988-05-10\",\"heightCm\":165,\"goal\":\"perder\",\"pace\":\"moderado\",\"routine\":\"sentado\",\"trainingDays\":3,\"place\":\"casa\",\"level\":\"iniciante\",\"limitations\":
+          ⚡️  WebView loaded
+  1117s tela 430x932, ambiente app, Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+  1117s margens do aparelho: 59px em cima, 34px embaixo
+  1117s contexto seguro: true, área de transferência: true, compartilhar: true
+  1118s foto hoje-1
+  1121s foto hoje-2
+  1126s foto corpo-1
+  1128s foto corpo-2
+  1131s foto dieta-1
+  1135s foto dieta-2
+  1139s foto treino-1
+  1146s foto treino-2
+  1153s foto evolucao-1
+  1156s foto evolucao-2
+  1162s foto ajustes-1
+  1165s foto ajustes-2
+  1170s foto objetivo
+  1173s fim
+  1182s ## lembrete
+          2026-12-25 09:32:06.029 App[27791:90521] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A11408FD-69D7-45B3-BB1F-95D2D0254F12/data/Containers/Data/Application/DBEDDC94-41D8-4D91-9893-EEBCFFD63431/Library/Cookies/app.prumo.balanca.binarycookies
+          ⚡️  Loading app at capacitor://localhost...
+          ⚡️  To Native ->  Preferences get 125024682
+          ⚡️  TO JS {"value":"{\"version\":1,\"profile\":{\"name\":\"Dani\",\"sex\":\"F\",\"birth\":\"1988-05-10\",\"heightCm\":165,\"goal\":\"perder\",\"pace\":\"moderado\",\"routine\":\"sentado\",\"trainingDays\":3,\"place\":\"casa\",\"level\":\"iniciante\",\"limitations\":
+          ⚡️  WebView loaded
+  1191s tela 430x932, ambiente app, Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+  1191s margens do aparelho: 59px em cima, 34px embaixo
+  1191s contexto seguro: true, área de transferência: true, compartilhar: true
+          ⚡️  To Native ->  LocalNotifications cancel 125024683
+          ⚡️  To Native ->  Preferences set 125024684
+          ⚡️  TO JS undefined
+          ⚡️  To Native ->  LocalNotifications requestPermissions 125024685
+          ⚡️  TO JS undefined
+  1196s foto lembrete
+  1202s fim
+  1636s ## iPhone SE (3rd generation) ligado
+  1679s ## pequeno-rapido
+          2026-12-25 09:40:31.517 App[32284:106585] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/A6BE5A77-DFF1-4511-B43A-7614C97A3616/data/Containers/Data/Application/2DDD0A4F-46BB-4533-9738-D41ED22C22EB/Library/Cookies/app.prumo.balanca.binarycookies
+          ⚡️  Loading app at capacitor://localhost...
+          ⚡️  WebView loaded
+          ⚡️  To Native ->  Preferences get 5132665
+          ⚡️  TO JS {"value":null}
+  1709s tela 375x667, ambiente app, Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+  1709s margens do aparelho: 20px em cima, 0px embaixo
+  1710s contexto seguro: true, área de transferência: true, compartilhar: true
+  1710s foto boas-vindas
+  1734s foto hoje-1
+  1747s foto hoje-2
+  1752s foto corpo-1
+  1754s foto corpo-2
+  1757s foto dieta-1
+  1758s foto dieta-2
+  1761s foto treino-1
+  1763s foto treino-2
+  1765s foto evolucao-1
+  1768s foto evolucao-2
+  1770s foto ajustes-1
+  1772s foto ajustes-2
+  1777s fim
+  1791s ## Resultado
+  1791s sem problemas
