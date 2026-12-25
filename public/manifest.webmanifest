@@ -1,0 +1,15 @@
+{
+  "name": "Prumo",
+  "short_name": "Prumo",
+  "description": "Balança Bluetooth, relatório do corpo, dieta e treino.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc814",
+  "theme_color": "#ffc814",
+  "icons": [
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

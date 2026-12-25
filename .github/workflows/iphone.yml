@@ -1,0 +1,57 @@
+# Compila o app em um Mac do GitHub e publica o Prumo.ipa em "Releases".
+# O arquivo sai sem assinatura: quem assina é o SideStore ou o Sideloadly, com o Apple ID da pessoa.
+name: App para iPhone
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iphone
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Compilar sem assinatura
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} build
+      - name: Montar o Prumo.ipa
+        run: |
+          app=build/Build/Products/Release-iphoneos/App.app
+          test -f "$app/public/index.html"
+          mkdir -p Payload
+          cp -R "$app" Payload/
+          zip -qry Prumo.ipa Payload
+          ls -la Prumo.ipa "$app"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Prumo
+          path: Prumo.ipa
+      - name: Publicar em Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app >/dev/null 2>&1 || gh release create app \
+            --title "Prumo para iPhone" \
+            --notes "Baixe o Prumo.ipa e abra no SideStore ou no Sideloadly. O passo a passo está no README."
+          gh release upload app Prumo.ipa --clobber
