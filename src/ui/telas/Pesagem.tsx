@@ -34,7 +34,9 @@ const PROBLEMA: Record<Problem, { titulo: string; texto: string; passos?: string
   sem_permissao: env === 'app'
     ? { titulo: 'Falta liberar o Bluetooth', texto: 'Nos Ajustes do iPhone, entre em Prumo e ligue o Bluetooth.' }
     : { titulo: 'O navegador não liberou o Bluetooth', texto: 'Nos Ajustes do iPhone, entre em Bluefy e ligue o Bluetooth.' },
-  sem_suporte: { titulo: 'Este navegador não usa Bluetooth', texto: 'No iPhone, abra este mesmo endereço no navegador Bluefy. No computador ou no Android, use o Chrome.' },
+  sem_suporte: env === 'app'
+    ? { titulo: 'O iPhone não entregou o Bluetooth', texto: 'Desligue e ligue o Bluetooth. Se continuar assim, reinicie o iPhone.' }
+    : { titulo: 'Este navegador não usa Bluetooth', texto: 'No iPhone, abra este mesmo endereço no navegador Bluefy. No computador ou no Android, use o Chrome.' },
   anuncios_desligados: {
     titulo: 'Falta um ajuste no Bluefy', texto: 'Ele precisa ouvir os avisos que a balança transmite.',
     passos: ['Abra os ajustes do Bluefy.', 'Ligue a opção Enable BLE Advertisements.', 'Feche o Bluefy por completo e abra de novo.'],
@@ -134,7 +136,7 @@ export function Pesagem(p: PesagemProps) {
   const kg = useSuave(weightKg);
   const mostra = guardado && p.resumo;
   const problema = st.status === 'erro' && st.problem ? PROBLEMA[st.problem] : null;
-  const safari = st.problem === 'sem_suporte' && isIphone();
+  const safari = env !== 'app' && st.problem === 'sem_suporte' && isIphone();
   const frase = useMemo(() => {
     if (phase === 'pesando') return ['Medindo o peso', 'Fique sem se mexer e sem se apoiar.'];
     if (phase === 'impedancia') return ['Medindo gordura e músculo', 'Peso guardado. Continue na balança mais alguns segundos.'];

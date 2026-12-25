@@ -6,6 +6,7 @@ import { ScaleLink, type HeardDevice, type LinkState } from '../../ble/ligacao';
 import { learnFormat } from '../../core/scale/aprender';
 import type { Protocol } from '../../core/scale/types';
 import { num, parseNum } from '../../core/util';
+import { env } from '../../plataforma/ambiente';
 import { copyText } from '../../plataforma/sair';
 import { update } from '../loja';
 import { Abre, avisar, Botao, Campo, Folha, Selo } from '../pecas';
@@ -18,7 +19,7 @@ export const PROTOCOLO: Record<Protocol, string> = {
 const CURTO: Record<Problem, string> = {
   desligado: 'O Bluetooth está desligado.',
   sem_permissao: 'Falta liberar o Bluetooth nos Ajustes do iPhone.',
-  sem_suporte: 'Este navegador não dá acesso ao Bluetooth. No iPhone, use o Bluefy.',
+  sem_suporte: env === 'app' ? 'O iPhone não entregou o Bluetooth. Desligue, ligue e tente de novo.' : 'Este navegador não dá acesso ao Bluetooth. No iPhone, use o Bluefy.',
   anuncios_desligados: 'Ligue a opção Enable BLE Advertisements nos ajustes do Bluefy, feche o app por completo e abra de novo.',
   cancelado: 'Nenhum aparelho escolhido.',
   falhou: 'Não consegui usar o Bluetooth.',
