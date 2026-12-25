@@ -10,7 +10,7 @@ import { num, shortDate, uid } from '../../core/util';
 import { env } from '../../plataforma/ambiente';
 import { buzz } from '../../plataforma/aparelho';
 import { copyText } from '../../plataforma/sair';
-import { avisar, Botao, BotaoIcone } from '../pecas';
+import { abreDialogo, avisar, Botao, BotaoIcone } from '../pecas';
 import { TrenaViva, useSuave } from '../trena';
 
 export interface PesagemProps {
@@ -81,7 +81,7 @@ export function Pesagem(p: PesagemProps) {
 
   useEffect(() => {
     const d = caixa.current!;
-    if (!d.open) d.showModal();
+    abreDialogo(d);
     return () => d.close();
   }, []);
 
@@ -144,7 +144,7 @@ export function Pesagem(p: PesagemProps) {
   }, [phase, rodada]);
 
   return (
-    <dialog ref={caixa} className="folha cheia pesagem" aria-label="Pesagem" onCancel={(e) => { e.preventDefault(); p.onClose(); }}>
+    <dialog ref={caixa} tabIndex={-1} className="folha cheia pesagem" aria-label="Pesagem" onCancel={(e) => { e.preventDefault(); p.onClose(); }}>
       <div className="pesagem-topo miolo">
         <span className="nome">Pesagem</span>
         <BotaoIcone nome="fechar" rotulo="Fechar" onClick={p.onClose} />

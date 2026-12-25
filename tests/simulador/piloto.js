@@ -4,7 +4,13 @@
  */
 (() => {
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-  const diz = (t) => console.log(`PILOTO ${t}`);
+  /** Fala com o rodar.py por rede e pelo console: se um caminho falhar, o outro serve. */
+  let conta = 0;
+  async function diz(t) {
+    const linha = `PILOTO ${++conta} ${t}`;
+    console.log(linha);
+    try { return (await fetch('http://localhost:8765/', { method: 'POST', body: linha })).ok; } catch { return false; }
+  }
   addEventListener('error', (e) => diz(`erro ${e.message} ${e.filename ?? ''}:${e.lineno ?? ''}`));
   addEventListener('unhandledrejection', (e) => diz(`erro promessa ${e.reason?.stack ?? e.reason?.message ?? e.reason}`));
 
@@ -82,13 +88,15 @@
     if (document.documentElement.scrollWidth > largura + 1) diz(`largura ${onde}: a página mede ${document.documentElement.scrollWidth} em ${largura}`);
     const deLado = (e) => { for (let x = e.parentElement; x; x = x.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(x).overflowX)) return true; return false; };
     const fora = [...raiz().querySelectorAll('*')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > largura + 1.5 || r.left < -1.5) && !deLado(e); });
+    const corpo = raiz().querySelector(':scope > .folha-caixa > .folha-corpo');
+    if (corpo && corpo.clientHeight < 90) diz(`erro folha encolhida em ${onde}: sobraram ${corpo.clientHeight} de altura`);
     if (fora.length) diz(`largura ${onde}: ${fora.slice(0, 4).map((e) => `${e.tagName}.${e.getAttribute('class') ?? ''} "${nome(e).slice(0, 40)}"`).join(' | ')}`);
   }
   async function foto(onde) {
     await espera(500);
     confere(onde);
-    diz(`foto ${onde}`);
-    await espera(window.__pausa ?? 4000);
+    // A resposta só vem depois da foto tirada. Sem rede, espera um tempo fixo.
+    if (!(await diz(`foto ${onde}`))) await espera(7000);
   }
   /** Fotografa a tela inteira em partes. */
   async function rola(onde, partes = 9) {
@@ -111,7 +119,7 @@
       await toca('Ver com dados de exemplo');
       for (const aba of ['hoje', 'corpo', 'dieta', 'treino', 'evolucao']) { await vai(aba); await rola(aba); }
     },
-    /** Só o alto de cada tela, para tema escuro e telas pequenas. */
+    /** Só o alto de cada tela, para a tela pequena. */
     async rapido() {
       await foto('boas-vindas');
       await toca('Ver com dados de exemplo');
@@ -191,6 +199,11 @@
       await vai('hoje');
       await toca('Digitar');
       await foto('digitar');
+      (await campo('Peso')).focus();
+      await espera(1500);
+      await foto('digitar-teclado');
+      document.activeElement.blur();
+      await espera(600);
       await toca('Fechar');
       await toca('Ajustes');
       await rola('ajustes');
@@ -203,6 +216,18 @@
       await toca(/^Diagnóstico do Bluetooth/);
       await espera(2500);
       await foto('diagnostico');
+      await toca('Fechar');
+      await toca(/^Ensinar minha balança/);
+      await foto('ensinar');
+    },
+    /** Tema escuro, com os dados guardados. */
+    async escuro() {
+      await abriuComDados();
+      for (const aba of ['hoje', 'corpo', 'dieta', 'treino', 'evolucao']) { await vai(aba); await rola(aba, 2); }
+      await toca('Ajustes');
+      await rola('ajustes', 2);
+      await toca(/^Objetivo/);
+      await foto('objetivo');
     },
     /** O PDF abre a folha de compartilhar do iPhone. */
     async pdf() {
@@ -232,6 +257,7 @@
       document.body.append(margem);
       diz(`margens do aparelho: ${getComputedStyle(margem).paddingTop} em cima, ${getComputedStyle(margem).paddingBottom} embaixo`);
       margem.remove();
+      diz(`contexto seguro: ${isSecureContext}, área de transferência: ${!!navigator.clipboard}, compartilhar: ${!!navigator.share}`);
       await roteiros[fase]();
     } catch (e) {
       diz(`erro no roteiro ${fase}: ${e.message}`);

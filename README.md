@@ -24,14 +24,27 @@ O passo 4 vem de projetos que usam o Bluefy, não da documentação dele. Há um
 
 A cada mudança, o GitHub compila o app em um Mac e publica o `Prumo.ipa` em *Releases*. O arquivo sai sem assinatura, porque a Apple exige que a assinatura seja de quem instala.
 
-**Com Apple ID gratuito.** Precisa de um computador só na preparação.
+**Com Apple ID gratuito.** Precisa de um computador na preparação, de uma rede Wi-Fi e de um iPhone com código de bloqueio.
 
-1. No computador, instale o [iloader](https://github.com/nab138/iloader). No Windows, ele precisa do iTunes.
-2. Ligue o iPhone pelo cabo, entre com seu Apple ID e escolha instalar o SideStore.
-3. No iPhone, instale o LocalDevVPN e deixe a conexão ativa.
-4. Baixe o `Prumo.ipa` em *Releases* e abra com o SideStore.
+No iPhone:
 
-A assinatura gratuita vale 7 dias. O SideStore renova pelo próprio iPhone, com o LocalDevVPN ativo.
+1. Instale o [LocalDevVPN](https://apps.apple.com/app/localdevvpn/id6755608044) pela App Store, abra e conecte. É uma VPN que só conversa com o próprio aparelho.
+
+No computador:
+
+2. No Windows, instale o [iTunes](https://www.apple.com/itunes/download/win64). No Mac, não precisa.
+3. Instale o iloader: [Windows](https://github.com/nab138/iloader/releases/latest/download/iloader-windows-x64.msi) ou [Mac](https://github.com/nab138/iloader/releases/latest/download/iloader-darwin-universal.dmg).
+4. Ligue o iPhone pelo cabo, toque em *Confiar*, abra o iloader, entre com seu Apple ID e escolha *Install SideStore (Stable)*.
+
+De volta ao iPhone:
+
+5. Em *Ajustes > Geral > VPN e Gerenciamento de Dispositivo*, toque no seu Apple ID e autorize. O iPhone reinicia.
+6. Em *Ajustes > Privacidade e Segurança*, no fim da lista, ligue o *Modo de Desenvolvedor*. O iPhone reinicia outra vez.
+7. Conecte o LocalDevVPN, abra o SideStore e entre com o mesmo Apple ID.
+8. Em *My Apps*, toque em *7 DAYS* ao lado do SideStore. Faça isso antes de instalar qualquer outro app.
+9. Baixe o [Prumo.ipa](https://github.com/alekpaes/prumo/releases/download/app/Prumo.ipa) pelo Safari. No SideStore, em *My Apps*, toque em *+* e escolha o arquivo.
+
+A assinatura gratuita vale 7 dias. O SideStore renova pelo próprio iPhone, com Wi-Fi e o LocalDevVPN ligado. Se ele acusar problema no *pairing file*, o que pode acontecer depois de atualizar o iOS, ligue o iPhone no computador e refaça essa parte pelo iloader. Os passos vêm da [documentação do SideStore](https://docs.sidestore.io/docs/installation/prerequisites).
 
 **Com a conta paga de desenvolvimento da Apple.** Dá para distribuir pelo TestFlight, sem computador e sem renovar toda semana. Falta configurar a assinatura neste repositório.
 

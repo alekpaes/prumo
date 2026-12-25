@@ -30,18 +30,25 @@ export function BotaoIcone({ nome, rotulo, onClick }: { nome: IconName; rotulo: 
   );
 }
 
+/** Abre por cima da tela. O foco vai para a própria folha: no botão de fechar, o iPhone desenharia um contorno. */
+export function abreDialogo(d: HTMLDialogElement): void {
+  if (!d.open) d.showModal();
+  d.focus({ preventScroll: true });
+}
+
 /** Folha que sobe por cima da tela. `cheia` ocupa tudo. */
 export function Folha({ titulo, onClose, children, cheia, rodape }: { titulo: string; onClose: () => void; children: ReactNode; cheia?: boolean; rodape?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
     const d = ref.current!;
-    if (!d.open) d.showModal();
+    abreDialogo(d);
     return () => d.close();
   }, []);
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       className={cheia ? 'folha cheia' : 'folha'}
       aria-labelledby={id}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
@@ -125,6 +132,7 @@ export function Campo({ rotulo, valor, onChange, unidade, ajuda, erro, ...resto 
       <label htmlFor={id}>{rotulo}</label>
       <div className="entrada">
         <input id={id} value={valor} onChange={(e) => onChange(e.target.value)} autoComplete="off" aria-invalid={!!erro} aria-describedby={erro || ajuda ? `${id}-a` : undefined} {...resto} />
+        {resto.type === 'date' && !valor && <span className="data-vazia" aria-hidden="true">Toque para escolher</span>}
         {unidade && <span>{unidade}</span>}
       </div>
       {(erro || ajuda) && <p id={`${id}-a`} className={erro ? 'erro' : 'ajuda'}>{erro ?? ajuda}</p>}

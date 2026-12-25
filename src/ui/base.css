@@ -44,6 +44,8 @@
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
+/* O conteúdo rola por baixo do relógio do iPhone: esta faixa da cor do cabeçalho impede que os dois se misturem. */
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--fita); z-index: 9; }
 /* No app instalado, puxar a tela não deve mostrar o fundo atrás do cabeçalho. */
 html[data-onde='app'] { overscroll-behavior-y: none; }
 body {
@@ -118,15 +120,20 @@ section > h2, .secao { font: 800 1.75rem/1.05 var(--titulo); letter-spacing: .00
 .botao-icone { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; flex: none; }
 
 .campo { margin-top: 24px; }
-.campo > label, .campo > legend { font-weight: 700; display: block; margin-bottom: 8px; }
+.campo > label:not(.interruptor), .campo > legend { font-weight: 700; display: block; margin-bottom: 8px; }
 .campo > legend + .ajuda { margin: -4px 0 10px; }
 .campo > .ajuda, .campo > .erro { margin-top: 6px; }
 fieldset + .erro, fieldset > .erro { margin-top: 10px; }
-.entrada { display: flex; align-items: center; gap: 8px; background: var(--folha); border-radius: 10px; padding-inline: 14px; box-shadow: inset 0 0 0 1.5px transparent; }
+.entrada { position: relative; display: flex; align-items: center; gap: 8px; background: var(--folha); border-radius: 10px; padding-inline: 14px; box-shadow: inset 0 0 0 1.5px transparent; }
 .entrada:focus-within { box-shadow: inset 0 0 0 2px var(--tinta); }
-.entrada input { flex: 1; width: 100%; min-height: 50px; background: none; border: 0; outline: 0; font-size: 1.0625rem; appearance: none; text-align: start; }
+.entrada input { flex: 1; width: 100%; min-height: 50px; padding: 0; background: none; border: 0; outline: 0; font-size: 1.0625rem; appearance: none; text-align: start; }
 .entrada input::-webkit-date-and-time-value { text-align: start; }
 .entrada span { color: var(--suave); }
+/* Uma data vazia aparece no iPhone como caixa em branco. Os outros navegadores já mostram dd/mm/aaaa. */
+.entrada .data-vazia { display: none; }
+@supports (-webkit-touch-callout: none) {
+  .entrada .data-vazia { display: block; position: absolute; left: 14px; pointer-events: none; }
+}
 textarea { width: 100%; min-height: 120px; background: var(--folha); border: 0; border-radius: 10px; padding: 12px 14px; font-size: 1rem; resize: vertical; }
 
 .opcoes { display: grid; gap: 8px; }
@@ -188,6 +195,7 @@ textarea { width: 100%; min-height: 120px; background: var(--folha); border: 0; 
 
 /* ---- Folhas ---- */
 dialog.folha { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 680px; max-height: 92dvh; background: var(--fundo); color: var(--tinta); border-radius: 18px 18px 0 0; overflow: hidden; }
+dialog.folha:focus { outline: 0; }
 dialog.folha::backdrop { background: rgb(0 0 0 / .5); }
 dialog.folha[open] { animation: sobe .22s ease-out; }
 @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
@@ -200,9 +208,10 @@ dialog.folha[open] { animation: sobe .22s ease-out; }
 .folha-rodape > * { flex: 1; }
 .folha-rodape + *, .folha-corpo:has(+ .folha-rodape) { padding-bottom: 20px; }
 dialog.folha.cheia { max-width: none; height: 100dvh; max-height: none; border-radius: 0; margin: 0; }
-.cheia .folha-caixa { height: 100%; max-height: none; padding-top: env(safe-area-inset-top); }
-.cheia .folha-corpo { flex: 1; }
-.cheia .folha-topo, .cheia .folha-corpo, .cheia .folha-rodape { width: 100%; max-width: 680px; margin-inline: auto; }
+/* Só filhos diretos: uma folha comum pode abrir dentro da cheia, e no iPhone ela encolheria até o título. */
+.cheia > .folha-caixa { height: 100%; max-height: none; padding-top: env(safe-area-inset-top); }
+.cheia > .folha-caixa > .folha-corpo { flex: 1; }
+.cheia > .folha-caixa > * { width: 100%; max-width: 680px; margin-inline: auto; }
 
 .avisos .aviso { position: fixed; inset: auto 0 calc(var(--abas) + env(safe-area-inset-bottom) + 14px); margin: 0 auto; width: max-content; max-width: calc(100vw - 32px); border: 0; background: var(--tinta); color: var(--fundo); padding: 12px 18px; border-radius: 10px; font-weight: 600; z-index: 50; box-shadow: 0 4px 18px rgb(0 0 0 / .25); }
 
